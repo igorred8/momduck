@@ -60,6 +60,15 @@ MUJOCO_GL=egl python run_duck.py --vx 0.15 --seconds 20 \
 (без падения, путь 1.62 м, min trunk_z 0.153 м):
 [media/walk_015.mp4](media/walk_015.mp4) и [media/walk_015.gif](media/walk_015.gif).
 
+Новая текущая forward-политика `policies/momduck_walk_04_progress16.onnx`:
+[видео походки](media/walk_04_progress16.mp4) и
+[contact sheet](media/walk_04_progress16_sheet.png). CPU/BAM 8×20 с при команде
+0.4 м/с: 8/8 полных, 0.188 м/с, heading RMSE 13°, uprightness min 0.990,
+без headstand и non-foot контактов.
+
+Подробный отчёт обо всех найденных и исправленных проблемах физики, ONNX,
+BAM, lab/Windows и метрик — [docs/physics-audit.md](docs/physics-audit.md).
+
 ## Политика `policies/momduck_walk.onnx`
 
 - Источник: run **`teach-momduck_walk-b83f5a`** (финал), цепочка warm-start
