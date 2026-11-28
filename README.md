@@ -69,6 +69,10 @@ MUJOCO_GL=egl python run_duck.py --vx 0.15 --seconds 20 \
 Подробный отчёт обо всех найденных и исправленных проблемах физики, ONNX,
 BAM, lab/Windows и метрик — [docs/physics-audit.md](docs/physics-audit.md).
 
+Запись именно из duck-lab с MOMduck и Microduck рядом:
+[lab_0f3470_4290.mp4](media/lab_0f3470_4290.mp4) и
+[lab_0f3470_4290.gif](media/lab_0f3470_4290.gif).
+
 ## Политика `policies/momduck_walk.onnx`
 
 - Источник: run **`teach-momduck_walk-b83f5a`** (финал), цепочка warm-start
