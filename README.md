@@ -10,7 +10,7 @@
 
 ![Momduck в стойке STAND, вид спереди-справа](media/stand_front_right.png)
 
-![Momduck идёт, vx=0.15 м/с](media/walk_015.gif)
+![Лучшая Momduck-политика 0f3470@4290 в duck-lab](media/lab_0f3470_4290.gif)
 
 ## Характеристики
 
@@ -56,24 +56,25 @@ MUJOCO_GL=egl python run_duck.py --vx 0.15 --seconds 20 \
 Фото — статичные, в кейфрейме **STAND**: `stand_front_right.png` (спереди-справа),
 `stand_front.png` (анфас), `stand_right.png` (сбоку).
 
-Видео — 20 с ходьбы при команде 0.15 м/с, камера следит за уткой спереди-справа
-(без падения, путь 1.62 м, min trunk_z 0.153 м):
-[media/walk_015.mp4](media/walk_015.mp4) и [media/walk_015.gif](media/walk_015.gif).
+Лучшая текущая политика — `policies/momduck_walk_04_0f3470_4290.onnx`
+(run **`teach-momduck_walk_bam-0f3470`**, чекпоинт **4 290 368 шагов**, BAM).
+Она выбрана `run_duck.py` по умолчанию. При команде **0.4 м/с** робот в duck-lab
+уверенно держит фактические **0.3–0.35 м/с**, с ровной симметричной походкой и
+без бокового дрейфа. Нормализатор наблюдений запечён в ONNX.
 
-Новая текущая forward-политика `policies/momduck_walk_04_progress16.onnx`:
-[видео походки](media/walk_04_progress16.mp4) и
-[contact sheet](media/walk_04_progress16_sheet.png). CPU/BAM 8×20 с при команде
-0.4 м/с: 8/8 полных, 0.188 м/с, heading RMSE 13°, uprightness min 0.990,
-без headstand и non-foot контактов.
+Видео и GIF этой политики с MOMduck и Microduck рядом:
+[lab_0f3470_4290.mp4](media/lab_0f3470_4290.mp4) и
+[lab_0f3470_4290.gif](media/lab_0f3470_4290.gif).
+
+sha256 ONNX: `5e9f9ca377d35af1dd659b8544abf923ca352d3e631c4d606945715912772ae3`.
+
+Архивные записи: [20 с ходьбы при 0.15 м/с](media/walk_015.mp4) и
+[progress16, измеренные 0.188 м/с при команде 0.4](media/walk_04_progress16.mp4).
 
 Подробный отчёт обо всех найденных и исправленных проблемах физики, ONNX,
 BAM, lab/Windows и метрик — [docs/physics-audit.md](docs/physics-audit.md).
 
-Запись именно из duck-lab с MOMduck и Microduck рядом:
-[lab_0f3470_4290.mp4](media/lab_0f3470_4290.mp4) и
-[lab_0f3470_4290.gif](media/lab_0f3470_4290.gif).
-
-## Политика `policies/momduck_walk.onnx`
+## Архивная политика `policies/momduck_walk.onnx`
 
 - Источник: run **`teach-momduck_walk-b83f5a`** (финал), цепочка warm-start
   PPO (Stable Baselines 3), суммарно **17 401 792 шагов** на CPU.

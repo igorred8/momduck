@@ -31,7 +31,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SCENE = ROOT / "models" / "scene_walk.xml"
-DEFAULT_POLICY = ROOT / "policies" / "momduck_walk.onnx"
+DEFAULT_POLICY = ROOT / "policies" / "momduck_walk_04_0f3470_4290.onnx"
 
 # Разгон/рендер на headless-машинах (Linux сервер без X): программный EGL.
 _HEADLESS = any(a in sys.argv for a in ("--out", "--stills", "--headless"))
